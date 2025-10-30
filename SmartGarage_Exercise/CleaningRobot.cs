@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SmartGarage_Exercise.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,7 @@ namespace SmartGarage_Exercise
 	/// <summary>
 	/// מייצג רובוט ניקוי חשמלי.
 	/// </summary>
-	public class CleaningRobot
+	public class CleaningRobot:IHorizontalMoveble
 	{
 		/// <summary>
 		/// המספר הסידורי של הרובוט.
@@ -79,6 +80,14 @@ namespace SmartGarage_Exercise
 		public void MoveRight()
 		{
 			Console.WriteLine($"Robot {SerialNumber} spins right.");
+		}
+
+		public void MoveInRoTation()
+		{
+			MoveLeft();
+			MoveLeft();
+			MoveLeft();
+			MoveLeft();
 		}
 	}
 }

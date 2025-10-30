@@ -1,4 +1,7 @@
-﻿namespace SmartGarage_Exercise
+﻿using SmartGarage_Exercise.Interfaces;
+using SmartGarage_Exercise.Vehicles;
+
+namespace SmartGarage_Exercise
 {
     internal class Program
     {
@@ -16,12 +19,12 @@
 			Car[] carFleet = { car1 };
 			Motorcycle[] bikeFleet = { bike1 };
 			CleaningRobot[] robotFleet = { robot1 };
-
+            IHorizontalMoveble[] items = { car1, bike1, robot1,new Drone() };
 			// הפעלת הפונקציות הישנות
 			SmartGarageTester.RefuelAllCars(carFleet);
 			SmartGarageTester.ChargeAllRobots(robotFleet);
-			SmartGarageTester.MoveAllRight(carFleet, bikeFleet, robotFleet);
-
+            //SmartGarageTester.MoveAllRight(carFleet, bikeFleet, robotFleet);
+            SmartGarageTester.MoveAllRight(items);
 			// הפעלת הפעולות הייחודיות - אין ברירה אלא לעשות זאת ידנית
 			car1.Drive();
 			bike1.Drive();

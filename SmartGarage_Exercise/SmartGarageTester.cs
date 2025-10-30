@@ -1,4 +1,6 @@
-﻿using System;
+﻿using SmartGarage_Exercise.Interfaces;
+using SmartGarage_Exercise.Vehicles;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -42,21 +44,22 @@ namespace SmartGarage_Exercise
 		/// <summary>
 		/// (פונקציה ישנה למחיקה) מזיזה ימינה 3 סוגי מערכים נפרדים.
 		/// </summary>
-		public static void MoveAllRight(Car[] cars, Motorcycle[] bikes, CleaningRobot[] robots)
+        /// 
+		public static void MoveAllRight(IHorizontalMoveble[] items)
 		{
+            
 			Console.WriteLine("\n--- Moving all units right ---");
-			foreach (var car in cars)
-			{
-				car.MoveRight();
-			}
-			foreach (var bike in bikes)
-			{
-				bike.MoveRight();
-			}
-			foreach (var robot in robots)
-			{
-				robot.MoveRight();
-			}
+            //for (int i = 0; i < items.Length; i++)
+            //{
+            //    IHorizontalMoveble t = items[i];
+            //    t.MoveRight();
+            //}
+            foreach (IHorizontalMoveble t in items)
+            {
+                t.MoveRight();
+            }
+
+
 		}
 
 		// --- פונקציות יעד חדשות (מכילות רק חתימה והערות) ---
